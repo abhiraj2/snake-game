@@ -11,7 +11,7 @@ class GameState:
     alive: bool
     height: int
     width: int
-
+    
 
 def new_game(height: int, width: int) -> GameState:
     mid_row = height // 2

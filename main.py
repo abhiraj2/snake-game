@@ -10,9 +10,13 @@ KEY_DIRS = {
     curses.KEY_LEFT: (0, -1),
     curses.KEY_RIGHT: (0, 1),
 }
-
-
+BASE_DELAY=0.1
+SPEEDUP_PER_LEVEL=0.01
+MIN_DELAY=0.05
+POINTS_PER_LEVEL=1
 def compute_delay(state: GameState) -> float:
+    level = state.score
+    return max(BASE_DELAY-level*SPEEDUP_PER_LEVEL,MIN_DELAY)
     return 0.1
 
 
