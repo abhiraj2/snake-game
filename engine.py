@@ -4,14 +4,14 @@ from dataclasses import dataclass, replace
 
 @dataclass
 class GameState:
-    snake: list[tuple[int, int]]   # list of (row, col), head is index 0
-    direction: tuple[int, int]     # (row_delta, col_delta)
+    snake: list[tuple[int, int]]
+    direction: tuple[int, int]
     momo: tuple[int, int]
     score: int
     alive: bool
     height: int
     width: int
-
+    paused: bool
 
 def new_game(height: int, width: int) -> GameState:
     mid_row = height // 2
@@ -25,6 +25,7 @@ def new_game(height: int, width: int) -> GameState:
         alive=True,
         height=height,
         width=width,
+        paused=False,
     )
     return replace(state, momo=spawn_food(state))
 
@@ -57,6 +58,10 @@ def change_direction(state: GameState, new_dir: tuple[int, int]) -> GameState:
     if (ndr, ndc) == (-dr, -dc) and len(state.snake) > 1:
         return state
     return replace(state, direction=new_dir)
+
+
+def toggle_pause(state: GameState) -> GameState:
+    return replace(state, paused=not state.paused)
 
 
 def move(state: GameState) -> GameState:

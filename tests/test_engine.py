@@ -1,6 +1,6 @@
 from dataclasses import replace
 
-from engine import move, new_game
+from engine import move, new_game, toggle_pause
 
 
 def test_snake_moves_forward():
@@ -38,3 +38,17 @@ def test_score_increases_on_eat():
     new_state = move(state)
 
     assert new_state.score == state.score + 1
+
+
+def test_toggle_pause():
+    state = new_game(20, 40)
+
+    assert state.paused is False
+
+    paused_state = toggle_pause(state)
+
+    assert paused_state.paused is True
+
+    resumed_state = toggle_pause(paused_state)
+
+    assert resumed_state.paused is False
