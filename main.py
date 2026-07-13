@@ -4,6 +4,11 @@ import time
 from engine import GameState, change_direction, move, new_game
 from renderer import draw, draw_game_over, init_colors
 
+BASE_DELAY = 0.1
+SPEEDUP_PER_LEVEL = 0.01
+MIN_DELAY = 0.05
+POINTS_PER_LEVEL = 5
+
 KEY_DIRS = {
     curses.KEY_UP: (-1, 0),
     curses.KEY_DOWN: (1, 0),
@@ -13,7 +18,8 @@ KEY_DIRS = {
 
 
 def compute_delay(state: GameState) -> float:
-    return 0.1
+    level = state.score // POINTS_PER_LEVEL
+    return max(BASE_DELAY - level * SPEEDUP_PER_LEVEL, MIN_DELAY)
 
 
 def handle_input(state: GameState, key: int) -> GameState:
