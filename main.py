@@ -19,6 +19,13 @@ def compute_delay(state: GameState) -> float:
 def handle_input(state: GameState, key: int) -> GameState:
     if key in KEY_DIRS:
         return change_direction(state, KEY_DIRS[key])
+
+    if key == ord("p"):
+        # Match the name 'paused' used in your main loop
+        state.paused = not getattr(state, "paused", False)
+        return state
+
+    # CRITICAL FIX: Always return the state if no special key was pressed
     return state
 
 
@@ -32,10 +39,18 @@ def main(stdscr):
     height = min(20, max_y - 3)
     width = min(40, max_x - 3)
     state = new_game(height=height, width=width)
+
+    # Make sure the new game state starts with the paused property initialized
+    state.paused = False
+
     while state.alive:
         key = stdscr.getch()
         state = handle_input(state, key)
-        state = move(state)
+
+        # Check if the game is paused before moving the snake
+        if not state.paused:
+            state = move(state)    
+
         draw(stdscr, state)
         time.sleep(compute_delay(state))
 
