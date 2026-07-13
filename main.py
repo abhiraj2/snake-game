@@ -31,11 +31,13 @@ def main(stdscr):
     max_y, max_x = stdscr.getmaxyx()
     height = min(20, max_y - 3)
     width = min(40, max_x - 3)
+
     state = new_game(height=height, width=width)
     while state.alive:
         key = stdscr.getch()
         state = handle_input(state, key)
-        state = move(state)
+        if not state.paused:
+            state = move(state)
         draw(stdscr, state)
         time.sleep(compute_delay(state))
 
