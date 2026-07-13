@@ -38,3 +38,4 @@ def test_score_increases_on_eat():
     new_state = move(state)
 
     assert new_state.score == state.score + 1
+
