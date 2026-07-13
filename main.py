@@ -1,7 +1,7 @@
 import curses
 import time
 
-from engine import GameState, change_direction, move, new_game
+from engine import GameState, change_direction, move, new_game,toggle_pause
 from renderer import draw, draw_game_over, init_colors
 
 KEY_DIRS = {
@@ -10,10 +10,12 @@ KEY_DIRS = {
     curses.KEY_LEFT: (0, -1),
     curses.KEY_RIGHT: (0, 1),
 }
+
 BASE_DELAY = 0.1
 SPEEDUP_PER_LEVEL = 0.01
 MIN_DELAY = 0.05
 POINTS_PER_LEVEL = 
+
 def compute_delay(state: GameState) -> float:
     level = state.score
     return max( BASE_DELAY - (level * SPEEDUP_PER_LEVEL), MIN_DELAY)
@@ -21,6 +23,8 @@ def compute_delay(state: GameState) -> float:
 def handle_input(state: GameState, key: int) -> GameState:
     if key in KEY_DIRS:
         return change_direction(state, KEY_DIRS[key])
+    if key == ord("p"):
+        return toggle_pause(state)
     return state
 
 
@@ -37,13 +41,16 @@ def main(stdscr):
     while state.alive:
         key = stdscr.getch()
         state = handle_input(state, key)
-        state = move(state)
+        if not state.paused:
+             state = move(state)
+             
         draw(stdscr, state)
         time.sleep(compute_delay(state))
 
     draw_game_over(stdscr, state)
     stdscr.nodelay(False)
     stdscr.getch()
+
 
 
 if __name__ == "__main__":
